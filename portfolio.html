@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wakhile Kgomo | IT Professional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <style id="app-style">
+    :root {
+      --primary-color: #3b82f6;
+      --secondary-color: #1e40af;
+      --dark-bg: #111827;
+      --light-text: #f3f4f6;
+      --card-bg: #1f2937;
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: var(--light-text);
+    }
+
+    .header-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    }
+
+    .profile-img {
+      border: 4px solid var(--primary-color);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background-color: var(--primary-color);
+      margin-top: 8px;
+    }
+
+    .project-card {
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: #2d3748;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: var(--primary-color);
+      border-radius: 4px;
+      transition: width 1s ease-in-out;
+    }
+
+    .form-input {
+      background-color: #1f2937;
+      border: 1px solid #374151;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .social-icon {
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .modal {
+      transition: opacity 0.3s ease;
+    }
+
+    .file-upload-area {
+      border: 2px dashed #4b5563;
+      transition: all 0.3s ease;
+    }
+
+    .file-upload-area:hover {
+      border-color: var(--primary-color);
+    }
+
+    .thumbnail-preview {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .thumbnail-preview:hover {
+      border-color: var(--primary-color);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="fixed w-full bg-gray-900 z-50 header-shadow">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <span class="text-2xl font-bold text-blue-500">Portfolio</span>
+        </div>
+        <nav class="hidden md:flex space-x-8">
+          <a href="#about" class="nav-link text-gray-300 hover:text-white">About Me</a>
+          <a href="#projects" class="nav-link text-gray-300 hover:text-white">Projects</a>
+          <a href="#skills" class="nav-link text-gray-300 hover:text-white">Skills</a>
+          <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+        </nav>
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-gray-300 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+        <a href="#about" class="block py-2 text-gray-300 hover:text-white">About Me</a>
+        <a href="#projects" class="block py-2 text-gray-300 hover:text-white">Projects</a>
+        <a href="#skills" class="block py-2 text-gray-300 hover:text-white">Skills</a>
+        <a href="#contact" class="block py-2 text-gray-300 hover:text-white">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient pt-32 pb-24 px-6">
+    <div class="container mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4" data-aos="fade-down">Wakhile Samuleliso Kgomo</h1>
+      <h2 class="text-xl md:text-2xl font-light mb-8" data-aos="fade-up">IT Technician & Software Developer</h2>
+      <div class="flex justify-center space-x-4" data-aos="fade-up" data-aos-delay="200">
+        <a href="#contact" class="btn-primary px-6 py-3 rounded-lg text-white font-medium">Contact Me</a>
+        <a href="#projects" class="bg-transparent border border-white px-6 py-3 rounded-lg text-white font-medium hover:bg-white hover:text-blue-800 transition-all">View Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="py-20 px-6 bg-gray-900">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold mb-12 section-title" data-aos="fade-right">About Me</h2>
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="w-full md:w-1/3" data-aos="fade-right">
+          <div class="mx-auto w-64 h-64 rounded-full overflow-hidden profile-img">
+            <img src="pics/20240802_100130.jpg" alt="wakhile" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="w-full md:w-2/3" data-aos="fade-left">
+          <p class="text-lg mb-6">
+           I’m a motivated and detail-oriented Information Technology graduate with hands-on experience in troubleshooting, network support, and ICT infrastructure maintenance. I thrive in dynamic environments where I can apply my technical skills to solve real-world problems, support end users, and contribute to system development. 
+          </p>
+          <p class="text-lg mb-6">
+           Alongside my core IT skills, I’ve begun developing practical web solutions using WordPress and PHP, including setting up directory-style websites and troubleshooting installations. With a strong foundation in hardware and software repair, basic programming, and documentation, I’m eager to grow within a professional ICT team and deliver reliable, customer-focused solutions. I bring curiosity, adaptability, and a commitment to continuous learning—ready to take on new challenges and make a meaningful impact.
+          </p>
+          <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Career Highlights</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <h4 class="font-bold text-blue-400">IT Technician</h4>
+                <p class="text-sm text-gray-300">Hard core Technologies (2025)</p>
+              </div>
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <h4 class="font-bold text-blue-400">Merchadiser and shop Assistant</h4>
+                <p class="text-sm text-gray-300">Pick N Pay (2022)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-6 bg-gray-800">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold mb-12 section-title" data-aos="fade-right">My Portfolio</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1: Networking -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/Network-Rack-Photo-01-Xcite-Steps-1024x768.jpg" alt="Networking Project" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">Networking Solutions</h3>
+    <p class="text-gray-300 mb-4">Design and deployment of secure and scalable network infrastructures for businesses and institutions.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Cisco</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Firewall</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">LAN/WAN</span>
+    </div>
+  </div>
+</div>
+
+<!-- Project Card 2: CCTV Installation -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/cctv.png" alt="CCTV Installation" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">CCTV Installation & Configuration</h3>
+    <p class="text-gray-300 mb-4">Professional setup of surveillance systems with remote monitoring and motion detection capabilities.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">IP Cameras</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">DVR/NVR</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Mobile Access</span>
+    </div>
+  </div>
+</div>
+
+<!-- Project Card 3: Software Development -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/code.jpg" alt="Software Development" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">Software Development</h3>
+    <p class="text-gray-300 mb-4">Custom software solutions tailored to meet client needs, from web apps to enterprise platforms.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">JavaScript</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Python</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">SQL</span>
+    </div>
+  </div>
+</div>
+
+<!-- Project Card 4: Support Systems -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/IT-Support-Systems.jpg" alt="Support Systems" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">IT Support Systems</h3>
+    <p class="text-gray-300 mb-4">Comprehensive support services including helpdesk, troubleshooting, and system maintenance.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Remote Support</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Ticketing</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Monitoring</span>
+    </div>
+  </div>
+</div>
+
+<!-- Project Card 5: Hardware Repair -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/Hardware & Computer Repair.jpg" alt="Hardware Repair" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">Hardware & Computer Repair</h3>
+    <p class="text-gray-300 mb-4">Diagnostics and repair services for desktops, laptops, and peripherals with quick turnaround.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Diagnostics</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Component Replacement</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Upgrades</span>
+    </div>
+    <button class="project-details-btn mt-4 text-blue-400 hover:text-blue-300 flex items-center" data-project="5">
+      View Details
+      <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Project Card 6: Database Management -->
+<div class="project-card bg-gray-900 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+  <div class="h-48 overflow-hidden">
+    <img src="pics/DBMS.jpg" alt="Database Management" class="w-full h-full object-cover">
+  </div>
+  <div class="p-6">
+    <h3 class="text-xl font-bold mb-2 text-blue-400">Database Management</h3>
+    <p class="text-gray-300 mb-4">Robust database solutions for storing, organizing, and securing business-critical information with high availability and performance.</p>
+    <div class="flex space-x-2">
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">MySQL</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">PostgreSQL</span>
+      <span class="text-xs bg-blue-900 text-blue-200 px-2 py-1 rounded">Backup & Recovery</span>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6 bg-gray-900">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold mb-12 section-title" data-aos="fade-right">Skills</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+        <!-- Technical Skills -->
+        <div data-aos="fade-right">
+          <h3 class="text-xl font-semibold mb-6 text-blue-400">Technical Skills</h3>
+          
+          <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">software Development</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 70%"></div>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">networking</span>
+              <span>95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 95%"></div>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">Web Application Devepoment</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 85%"></div>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">Database Design</span>
+              <span>88%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 88%"></div>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">System support and Hardware repairs</span>
+              <span>82%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 82%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">Troubleshooting</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Programming Languages -->
+        <div data-aos="fade-left">
+          <h3 class="text-xl font-semibold mb-6 text-blue-400">Programming Languages & Tools</h3>
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-js-square text-3xl mb-2 text-yellow-400"></i>
+              <p>JavaScript</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-python text-3xl mb-2 text-blue-500"></i>
+              <p>Python</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-java text-3xl mb-2 text-orange-500"></i>
+              <p>Java</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-react text-3xl mb-2 text-blue-400"></i>
+              <p>React</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-c++ text-3xl mb-2 text-blue-500"></i>
+              <p>C++</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fas fa-database text-3xl mb-2 text-green-400"></i>
+              <p>SQL/NoSQL</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+              <i class="fab fa-git-alt text-3xl mb-2 text-red-500"></i>
+              <p>Git</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Soft Skills -->
+        <div data-aos="fade-right">
+          <h3 class="text-xl font-semibold mb-6 text-blue-400">Soft Skills</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-users text-xl mr-3 text-blue-400"></i>
+              <span>collaoration</span>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-tasks text-xl mr-3 text-blue-400"></i>
+              <span>Project Management</span>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-comments text-xl mr-3 text-blue-400"></i>
+              <span>Communication</span>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-lightbulb text-xl mr-3 text-blue-400"></i>
+              <span>Problem Solving</span>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-chart-line text-xl mr-3 text-blue-400"></i>
+              <span>Strategic Planning</span>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center">
+              <i class="fas fa-clock text-xl mr-3 text-blue-400"></i>
+              <span>Time Management</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Certifications -->
+        <div data-aos="fade-left">
+          <h3 class="text-xl font-semibold mb-6 text-blue-400">Certifications</h3>
+          
+          <div class="space-y-4">
+            <div class="bg-gray-800 p-4 rounded-lg">
+              <div class="flex justify-between">
+                <h4 class="font-bold">Associate degree in Information Technology</h4>
+                <span class="text-sm text-gray-400">2025</span>
+              </div>
+              <p class="text-sm text-gray-300">Limkokwing University</p>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg">
+              <div class="flex justify-between">
+                <h4 class="font-bold">EGCSE</h4>
+                <span class="text-sm text-gray-400">2020</span>
+              </div>
+              <p class="text-sm text-gray-300">Swazi national High School</p>
+            </div>
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 bg-gray-800">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold mb-12 section-title" data-aos="fade-right">Contact Me</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div data-aos="fade-right">
+          <h3 class="text-xl font-semibold mb-6">Get In Touch</h3>
+          <p class="mb-8">If you have a project in mind or would like to discuss potential opportunities, feel free to reach out. I'm always open to new challenges and collaborations.</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-center">
+              <div class="bg-blue-900 p-3 rounded-lg mr-4">
+                <i class="fas fa-envelope text-blue-400"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-400">Email</p>
+                <p>kgomowakhile@gmail.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <div class="bg-blue-900 p-3 rounded-lg mr-4">
+                <i class="fas fa-phone text-blue-400"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-400">Phone</p>
+                <p>+268 76146027 / 79210063</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <div class="bg-blue-900 p-3 rounded-lg mr-4">
+                <i class="fas fa-map-marker-alt text-blue-400"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-400">Location</p>
+                <p>Manzini,Mhlabubovu/Lobamba</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8">
+            <h3 class="text-lg font-semibold mb-4">Follow Me</h3>
+            <div class="flex space-x-4">
+              <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+                <i class="fab fa-linkedin text-2xl"></i>
+              </a>
+              <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+                <i class="fab fa-github text-2xl"></i>
+              </a>
+              <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+                <i class="fab fa-twitter text-2xl"></i>
+              </a>
+              <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+                <i class="fab fa-dev text-2xl"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div data-aos="fade-left">
+          <form id="contact-form" class="bg-gray-900 p-6 rounded-lg">
+            <div class="mb-4">
+              <label for="name" class="block text-sm font-medium mb-2">Name</label>
+              <input type="text" id="name" class="form-input w-full px-4 py-2 rounded-lg" placeholder="Your Name">
+            </div>
+            
+            <div class="mb-4">
+              <label for="email" class="block text-sm font-medium mb-2">Email</label>
+              <input type="email" id="email" class="form-input w-full px-4 py-2 rounded-lg" placeholder="your.email@example.com">
+            </div>
+            
+            <div class="mb-4">
+              <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+              <input type="text" id="subject" class="form-input w-full px-4 py-2 rounded-lg" placeholder="Subject">
+            </div>
+            
+            <div class="mb-6">
+              <label for="message" class="block text-sm font-medium mb-2">Message</label>
+              <textarea id="message" rows="5" class="form-input w-full px-4 py-2 rounded-lg" placeholder="Your message here..."></textarea>
+            </div>
+            
+            <div class="flex justify-between items-center">
+              <button id="save-draft" class="text-blue-400 hover:text-blue-300 flex items-center">
+                <i class="far fa-save mr-2"></i> Save Draft
+              </button>
+              <button type="submit" class="btn-primary px-6 py-3 rounded-lg text-white font-medium">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 py-8 px-6 border-t border-gray-800">
+    <div class="container mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <span class="text-2xl font-bold text-blue-500">DevPortfolio</span>
+          <p class="text-gray-400 mt-2">Building digital solutions that matter.</p>
+        </div>
+        
+        <div class="flex space-x-6">
+          <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon text-gray-400 hover:text-blue-500">
+            <i class="fab fa-dev"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400">&copy; 2025 Alex Morgan. All rights reserved.</p>
+        
+        <div class="mt-4 md:mt-0">
+          <a href="javascript:void(0)" class="text-gray-400 hover:text-white mr-4">Privacy Policy</a>
+          <a href="javascript:void(0)" class="text-gray-400 hover:text-white">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center hidden modal">
+    <div class="bg-gray-900 w-full max-w-4xl mx-4 rounded-lg overflow-hidden">
+      <div class="relative">
+        <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+        <div id="project-detail-content" class="p-6">
+          <!-- Content will be inserted dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script id="app-script">
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // Mobile menu toggle
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+
+    // Project modal functionality
+    const projectModal = document.getElementById('project-modal');
+    const projectDetailContent = document.getElementById('project-detail-content');
+    const closeModalBtn = document.getElementById('close-modal');
+    const projectDetailBtns = document.querySelectorAll('.project-details-btn');
+
+    // Project details data
+    const projectDetails = {
+      1: {
+        title: "Enterprise CRM System",
+        description: "A comprehensive customer relationship management system that helps businesses manage their interactions with customers and potential customers. The system includes advanced analytics and reporting features to help businesses make data-driven decisions.",
+        features: [
+          "Customer profile management",
+          "Sales pipeline tracking",
+          "Automated email campaigns",
+          "Custom reporting dashboard",
+          "Integration with third-party services"
+        ],
+        technologies: ["React", "Node.js", "MongoDB", "Redux", "Express.js"],
+        images: [
+          "https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg",
+          "https://cdn.pixabay.com/photo/2020/05/18/16/17/social-media-5187243_1280.png"
+        ]
+      },
+      2: {
+        title: "AI Analytics Dashboard",
+        description: "A machine learning powered analytics platform that helps businesses process and visualize large datasets. The platform provides insights and predictions based on historical data to help businesses optimize their operations.",
+        features: [
+          "Real-time data processing",
+          "Predictive analytics",
+          "Custom visualization tools",
+          "Anomaly detection",
+          "Automated reporting"
+        ],
+        technologies: ["Python", "TensorFlow", "Vue.js", "Flask", "PostgreSQL"],
+        images: [
+          "https://cdn.pixabay.com/photo/2018/05/08/08/44/artificial-intelligence-3382507_1280.jpg",
+          "https://cdn.pixabay.com/photo/2017/07/01/19/48/chart-2462434_1280.jpg"
+        ]
+      },
+      3: {
+        title: "Cloud Infrastructure Migration",
+        description: "Migrated legacy systems to a cloud-based infrastructure, improving reliability and reducing operational costs. The project included designing and implementing a scalable architecture that supports the company's growing needs.",
+        features: [
+          "Containerized applications",
+          "Auto-scaling infrastructure",
+          "Disaster recovery planning",
+          "Cost optimization",
+          "Improved security posture"
+        ],
+        technologies: ["AWS", "Terraform", "Docker", "Kubernetes", "Jenkins"],
+        images: [
+          "https://cdn.pixabay.com/photo/2020/03/17/17/46/database-4941301_1280.jpg",
+          "https://cdn.pixabay.com/photo/2018/05/04/20/01/website-3374825_1280.jpg"
+        ]
+      },
+      4: {
+        title: "Advanced Security System",
+        description: "An enterprise-grade security system that provides real-time threat detection and multi-factor authentication. The system helps businesses protect their sensitive data and comply with industry regulations.",
+        features: [
+          "Real-time threat detection",
+          "Multi-factor authentication",
+          "Intrusion prevention",
+          "Compliance reporting",
+          "Security audit logging"
+        ],
+        technologies: ["Java", "Spring Boot", "OAuth", "ElasticSearch", "Kibana"],
+        images: [
+          "https://cdn.pixabay.com/photo/2017/01/22/12/07/cyber-security-2000045_1280.jpg",
+          "https://cdn.pixabay.com/photo/2018/03/15/03/19/hacker-3228462_1280.jpg"
+        ]
+      },
+      5: {
+        title: "IoT Monitoring Platform",
+        description: "A scalable platform for monitoring and managing IoT devices with real-time analytics. The platform collects data from various IoT devices and provides insights through customizable dashboards.",
+        features: [
+          "Device management",
+          "Real-time data visualization",
+          "Alerting and notifications",
+          "Historical data analysis",
+          "Remote device control"
+        ],
+        technologies: ["MQTT", "Kafka", "Grafana", "InfluxDB", "Node-RED"],
+        images: [
+          "https://cdn.pixabay.com/photo/2018/01/28/10/59/internet-3113279_1280.jpg",
+          "https://cdn.pixabay.com/photo/2019/04/13/11/44/iot-4124780_1280.jpg"
+        ]
+      },
+      6: {
+        title: "E-Learning Platform",
+        description: "An interactive learning platform with personalized course recommendations and progress tracking. The platform helps students learn at their own pace and provides instructors with tools to create engaging content.",
+        features: [
+          "Personalized learning paths",
+          "Interactive quizzes and assessments",
+          "Progress tracking",
+          "Discussion forums",
+          "Certificate generation"
+        ],
+        technologies: ["Angular", "Django", "PostgreSQL", "Redis", "Celery"],
+        images: [
+          "https://cdn.pixabay.com/photo/2015/07/17/22/43/student-849825_1280.jpg",
+          "https://cdn.pixabay.com/photo/2018/05/19/00/53/online-3412473_1280.jpg"
+        ]
+      }
+    };
+
+    // Open project modal
+    projectDetailBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const projectId = this.dataset.project;
+        const project = projectDetails[projectId];
+        
+        if (project) {
+          let content = `
+            <h2 class="text-3xl font-bold mb-4 text-blue-400">${project.title}</h2>
+            <p class="mb-6">${project.description}</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-300">Key Features</h3>
+                <ul class="list-disc pl-5 space-y-1">
+                  ${project.features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-300">Technologies Used</h3>
+                <div class="flex flex-wrap gap-2">
+                  ${project.technologies.map(tech => `<span class="bg-blue-900 text-blue-200 px-3 py-1 rounded text-sm">${tech}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mb-3 text-blue-300">Project Gallery</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${project.images.map(img => `
+                <div class="bg-gray-800 p-2 rounded-lg">
+                  <img src="${img}" alt="${project.title}" class="w-full h-48 object-cover rounded">
+                </div>
+              `).join('')}
+            </div>
+            
+            <div class="mt-8 flex justify-end">
+              <button class="btn-primary px-6 py-3 rounded-lg text-white font-medium">View Live Demo</button>
+            </div>
+          `;
+          
+          projectDetailContent.innerHTML = content;
+          projectModal.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Close project modal
+    closeModalBtn.addEventListener('click', function() {
+      projectModal.classList.add('hidden');
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target === projectModal) {
+        projectModal.classList.add('hidden');
+      }
+    });
+
+    // File upload functionality
+    const fileUploadContainer = document.getElementById('file-upload-container');
+    const fileUploadInput = document.getElementById('file-upload');
+    const previewContainer = document.getElementById('preview-container');
+
+    fileUploadContainer.addEventListener('click', () => {
+      fileUploadInput.click();
+    });
+
+    fileUploadContainer.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUploadContainer.classList.add('border-blue-500');
+    });
+
+    fileUploadContainer.addEventListener('dragleave', () => {
+      fileUploadContainer.classList.remove('border-blue-500');
+    });
+
+    fileUploadContainer.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUploadContainer.classList.remove('border-blue-500');
+      
+      if (e.dataTransfer.files.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    fileUploadInput.addEventListener('change', () => {
+      if (fileUploadInput.files.length) {
+        handleFiles(fileUploadInput.files);
+      }
+    });
+
+    function handleFiles(files) {
+      previewContainer.innerHTML = '';
+      previewContainer.classList.remove('hidden');
+      
+      for (let i = 0; i < Math.min(files.length, 8); i++) {
+        const file = files[i];
+        
+        // Validate file size (25MB max)
+        if (file.size > 25 * 1024 * 1024) {
+          alert(`File ${file.name} exceeds the 25MB size limit.`);
+          continue;
+        }
+        
+        // Create preview
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.createElement('div');
+          preview.className = 'relative';
+          
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'thumbnail-preview rounded';
+          img.alt = file.name;
+          
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center';
+          removeBtn.innerHTML = '×';
+          removeBtn.onclick = function() {
+            preview.remove();
+            if (previewContainer.children.length === 0) {
+              previewContainer.classList.add('hidden');
+            }
+          };
+          
+          preview.appendChild(img);
+          preview.appendChild(removeBtn);
+          previewContainer.appendChild(preview);
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    }
+
+    document.getElementById('submit-preview').addEventListener('click', function() {
+      alert('Project preview submitted successfully. We will review your project and get back to you soon.');
+      previewContainer.innerHTML = '';
+      previewContainer.classList.add('hidden');
+    });
+
+    // Contact form functionality
+    const contactForm = document.getElementById('contact-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const subjectInput = document.getElementById('subject');
+    const messageInput = document.getElementById('message');
+    const saveDraftBtn = document.getElementById('save-draft');
+
+    // Load saved draft from localStorage if available
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedDraft = JSON.parse(localStorage.getItem('contactFormDraft'));
+      if (savedDraft) {
+        nameInput.value = savedDraft.name || '';
+        emailInput.value = savedDraft.email || '';
+        subjectInput.value = savedDraft.subject || '';
+        messageInput.value = savedDraft.message || '';
+      }
+    });
+
+    // Save draft functionality
+    saveDraftBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const draft = {
+        name: nameInput.value,
+        email: emailInput.value,
+        subject: subjectInput.value,
+        message: messageInput.value
+      };
+      
+      localStorage.setItem('contactFormDraft', JSON.stringify(draft));
+      
+      // Show feedback
+      const notification = document.createElement('div');
+      notification.className = 'fixed bottom-4 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg';
+      notification.innerText = 'Draft saved successfully!';
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    });
+
+    // Form submission
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // In a real application, this would send data to a server
+      alert('Thank you for your message! I will get back to you as soon as possible.');
+      
+      // Clear form and saved draft
+      contactForm.reset();
+      localStorage.removeItem('contactFormDraft');
+    });
+
+    // Animate skill bars on scroll
+    const animateSkillBars = () => {
+      const skillBars = document.querySelectorAll('.skill-progress');
+      skillBars.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom >= 0) {
+          bar.style.width = bar.style.width || bar.parentElement.dataset.percentage;
+        }
+      });
+    };
+
+    window.addEventListener('scroll', animateSkillBars);
+    animateSkillBars(); // Initial check
+  </script>
+</body>
+</html>
